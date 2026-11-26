@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", system-ui, sans-serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", system-ui, sans-serif;
+  --font-mono: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", system-ui, sans-serif;
+
+  --color-sm-red: #DC141A;
+  --color-sm-red-dark: #B50E14;
+  --color-sm-red-soft: #FEF2F2;
+  --color-sm-ink: #111827;
+  --color-sm-obsidian: #0F172A;
+  --color-sm-paper: #F3F4F6;
+  --color-sm-line: #E5E7EB;
+  --color-sm-muted: #6B7280;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sm-paper);
+    color: var(--color-sm-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #DC141A;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sm-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sm-input {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  color: #111827;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.sm-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D2CDC2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8D877D;
+}
+
+/* View Transitions API para cambio de tema de arriba hacia abajo */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Modo Oscuro Ejecutivo */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0B0D11;
+  color: #F3F4F6;
+}
+
+html.dark .sm-card {
+  background-color: #13161D;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .sm-input {
+  background-color: #0E1015;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F3F4F6;
+}
+html.dark .sm-input:focus {
+  background-color: #0E1015;
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 0 0 2px rgba(220, 20, 26, 0.22);
+}
+
+/* Adaptación uniforme de superficies, bordes y textos en modo oscuro */
+html.dark .bg-\[\#F3F4F6\],
+html.dark .bg-\[\#F5F3EF\],
+html.dark .bg-\[\#F8F6F2\],
+html.dark .bg-\[\#FAF9F6\],
+html.dark .bg-\[\#F9FAFB\] {
+  background-color: #0E1117;
+}
+
+html.dark .bg-\[\#F5F3EF\]\/85 {
+  background-color: rgba(11, 13, 17, 0.88);
+}
+
+html.dark .bg-white {
+  background-color: #13161D;
+}
+
+html.dark .text-\[\#111827\],
+html.dark .text-\[\#171614\],
+html.dark .text-\[\#0C0C0E\],
+html.dark .text-\[\#1F2937\],
+html.dark .text-\[\#374151\],
+html.dark .text-\[\#3C3934\],
+html.dark .text-\[\#3F3F46\],
+html.dark .text-\[\#4B5563\],
+html.dark .text-\[\#4C4842\] {
+  color: #F3F4F6;
+}
+
+html.dark .text-\[\#52525B\],
+html.dark .text-\[\#524E48\],
+html.dark .text-\[\#6B7280\],
+html.dark .text-\[\#69645C\],
+html.dark .text-\[\#7D776E\],
+html.dark .text-\[\#9CA3AF\] {
+  color: #A1A1AA;
+}
+
+html.dark .bg-\[\#F2EFE9\],
+html.dark .bg-\[\#EAE6DD\] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-\[\#E6E2D9\],
+html.dark .border-\[\#EFECE5\],
+html.dark .border-\[\#ECE9E1\],
+html.dark .border-\[\#EAE6DD\],
+html.dark .border-\[\#EAE7DF\],
+html.dark .border-\[\#E2DDD3\],
+html.dark .border-\[\#DCD9D0\],
+html.dark .border-\[\#D1D5DB\],
+html.dark .border-\[\#DCD7CC\],
+html.dark .border-\[\#D8D3C8\] {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .divide-\[\#E5E7EB\] > :not(:last-child),
+html.dark .divide-\[\#EFECE5\] > :not(:last-child),
+html.dark .divide-\[\#EAE7DF\] > :not(:last-child),
+html.dark .divide-\[\#F2EFE9\] > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark tr.hover\:bg-\[\#F9FAFB\]:hover,
+html.dark tr.hover\:bg-\[\#FAF9F6\]:hover,
+html.dark .hover\:bg-\[\#FAF9F6\]:hover,
+html.dark .hover\:bg-\[\#FAF8F4\]:hover,
+html.dark .hover\:bg-\[\#ECE8E0\]:hover,
+html.dark .hover\:bg-\[\#F3F4F6\]:hover,
+html.dark .hover\:bg-\[\#F9FAFB\]:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .hover\:bg-\[\#FEF2F2\]:hover {
+  background-color: rgba(220, 20, 26, 0.16);
+}
+
+html.dark .sm-badge-red {
+  background-color: rgba(220, 20, 26, 0.16);
+  color: #FCA5A5;
+  --tw-ring-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .sm-badge-green {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+  --tw-ring-color: rgba(52, 211, 153, 0.3);
+}
+
+html.dark .sm-badge-amber {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #FCD34D;
+  --tw-ring-color: rgba(251, 191, 36, 0.3);
+}
+
+html.dark .sm-badge-neutral {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #D4D4D8;
+  --tw-ring-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark select option {
+  background-color: #13161D;
+  color: #F3F4F6;
+}
+
+html.dark .sm-chart-track {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark .sm-chart-bar {
+  background-color: #DC141A;
+}
