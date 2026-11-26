@@ -1,0 +1,52 @@
+# Dependencias y paquetes locales
+node_modules/
+.pnp
+.pnp.js
+
+# Artefactos de compilación y cachés temporales
+dist/
+build/
+out/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+
+# Datos operativos locales y respaldos de almacén (Prohibido versionar)
+apps/api/data/
+pgdata/
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.sql.gz
+
+# Variables de entorno, credenciales y certificados privados
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.crt
+
+# Registros de ejecución y diagnósticos
+logs/
+*.log
+npm-debug.log*
+
+# Metadatos de sistema operativo y sincronización local
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Configuraciones personales de entorno de edición
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

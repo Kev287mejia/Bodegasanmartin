@@ -1,0 +1,22 @@
+# Normalización uniforme de saltos de línea entre estaciones de trabajo
+* text=auto eol=lf
+
+# Guiones específicos de entorno Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Activos gráficos, multimedia y documentos binarios corporativos
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.mp4 binary
+*.pdf binary
+*.xlsx binary
+*.xls binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
