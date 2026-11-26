@@ -1,0 +1,65 @@
+# ==============================================================================
+# Despliegue On-Premise (Servidor Local) — Bodega Finca El Paraíso
+# Carnes San Martín (Motor de Producción: MySQL 8.4 LTS / MySQL 2025)
+# ==============================================================================
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: sm_finca_paraiso_mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+00:00
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-SanMartinRoot2026!}
+      MYSQL_DATABASE: bodega_finca_paraiso
+      MYSQL_USER: sanmartin_wms
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-SanMartin2026!}
+      TZ: America/Managua
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data_finca_paraiso:/var/lib/mysql
+      # El esquema DDL, secuencias y triggers de MySQL se inicializan automáticamente al arrancar la API (initDatabase)
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: sm_finca_paraiso_api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      HOST: 0.0.0.0
+      DB_DRIVER: mysql
+      MYSQL_URL: mysql://sanmartin_wms:${MYSQL_PASSWORD:-SanMartin2026!}@mysql:3306/bodega_finca_paraiso
+      APP_SECRET: ${APP_SECRET:-csm-finca-el-paraiso-prod-secret-change-me}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      TZ: America/Managua
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: sm_finca_paraiso_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data_finca_paraiso:
+    driver: local
